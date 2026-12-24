@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuesday’s Angle</title>
+<meta name="description" content="Tells you which way to turn a bumped camera, and how far, until its picture matches the one you saved.">
+<link rel="stylesheet" href="style.css">
+<div class="page">
+  <header>
+    <div class="logo">Tuesday’s Angle</div>
+    <nav>
+      <button data-mode="practice">Practice</button>
+      <button data-mode="camera">My camera</button>
+      <button data-mode="pictures">Two pictures</button>
+    </nav>
+  </header>
+
+  <h1>Somebody bumped the camera.<br>Put it back exactly where it was.</h1>
+
+  <main class="bench">
+    <figure>
+      <div class="screen" id="screen">
+        <canvas id="view" width="1280" height="720" tabindex="0" aria-label="Camera picture. Arrow keys turn it, Q and E twist it, plus and minus move it closer or back."></canvas>
+        <svg id="arrow" viewBox="-12 -12 144 144" aria-hidden="true"><path class="under"/><path class="over"/></svg>
+        <span class="tag then" id="tagThen">Then</span>
+        <span class="tag now" id="tagNow">Now</span>
+        <p id="empty">Point a webcam at the thing you film.</p>
+      </div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+
+    <div class="side">
+      <ol id="steps">
+        <li>1. Line it up by eye</li>
+        <li>2. See how far off you are</li>
+        <li>3. Follow the arrow</li>
+      </ol>
+      <p class="big" id="off"></p>
+      <p id="next" aria-live="polite"></p>
+      <table id="score">
+        <tr><th>By eye</th><td id="byEye"></td></tr>
+        <tr><th>With the arrow</th><td id="byArrow"></td></tr>
+      </table>
+
+      <div class="pad" id="pad">
+        <button data-move="x 2" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button data-move="y 2" aria-label="Tip up"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        <button data-move="y -2" aria-label="Tip down"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+        <button data-move="x -2" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button data-move="twist 0.3" aria-label="Twist counterclockwise"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1-.5 4"/></svg></button>
+        <button data-move="twist -0.3" aria-label="Twist clockwise"><svg viewBox="0 0 24 24"><path d="M20 4v6h-6M19.5 10a8 8 0 1 0 .5 4"/></svg></button>
+        <button data-move="zoom 0.005">Closer</button>
+        <button data-move="zoom -0.005">Back</button>
+      </div>
+      <button class="go" id="looksRight">Looks right to me</button>
+      <button class="go" id="again">Bump it again</button>
+      <button class="plain" id="lights">Turn off the lights</button>
+
+      <div id="cameraTools">
+        <button class="go" id="startCamera">Start camera</button>
+        <select id="whichCamera" aria-label="Camera"></select>
+        <button class="go" id="saveView">Save this view</button>
+        <button class="plain" id="download">Download the check</button>
+        <button class="plain" id="toPractice">Practice without a camera</button>
+      </div>
+
+      <div id="pictureTools">
+        <label class="plain">Choose the old picture<input type="file" accept="image/*" id="fileThen"></label>
+        <label class="plain">Choose today’s picture<input type="file" accept="image/*" id="fileNow"></label>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <div>
+      <h2>One bump splits a set of recordings in two</h2>
+      <p>To teach a small robot arm a task, you steer it through the task and record it about 50 times. The <a href="https://huggingface.co/docs/lerobot/il_robots">LeRobot guide</a> asks you to keep the cameras fixed the whole way through. If the stand gets knocked on Tuesday night, the camera has to go back before Wednesday’s first take.</p>
+      <p>A time-lapse or a daily lab photo has the same problem.</p>
+    </div>
+    <div>
+      <h2>What the number means</h2>
+      <p>“9 px off” means the corners of the picture sit about 9 pixels from where they were, in a picture 640 pixels wide. At 3 or less it says OK. That limit is a choice, not a standard.</p>
+      <p>A script bumped the practice photo 200 random ways. The worst error was 0.29 px on the clean picture and 3.04 px with heavy blur and noise added. It has not been tested on a real stand yet.</p>
+      <p><a href="https://github.com/sesepark/contest-tuesdays-angle">Code, tests and how AI was used</a></p>
+    </div>
+  </section>
+</div>
+<script src="photo.js"></script>
+<script src="align.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</html>
